@@ -1,0 +1,69 @@
+{
+  "status": "reviewed",
+  "version": "length-direction-control-multimodel-v1",
+  "question": "Does the Qwen length-control result (length control v1: not_just_length) hold for Llama-3.1-8B-Instruct and Gemma-2-9B-it? For each model, remove the 'detailed vs brief' instruction direction l from the model's own format direction d at the depth where its open-unit steering effect was strongest, and check whether d still lengthens pasted answers and still brings them closer to native than a same-norm pure length push does.",
+  "why_now": "Registered after seeing (1) the multi-model replication results: Llama-3.1 replicates at layer 9 (k = 2 follow-up, H1s and H2s), Gemma-2 has a significant L_sign at layer 24 on both tests; and (2) exploratory cosines between d and l (exploratory/length_vs_format_multimodel.py): Llama layer 9 0.116, Gemma layer 24 0.079. The quantities registered here (effects of d_perp, d_par and a pure length vector on the open units) have not been observed for these models.",
+  "models": {
+    "llama31": {
+      "depth": 9,
+      "d": "full_mean of shallow/directions_shallow.pt of the registered Llama run: the vector the registered k = 2 follow-up added on the open units",
+      "B_and_C": "open_units of the registered Llama run",
+      "C_plus_d_reference": "shallow/open_units C_plus_mean of the registered Llama run"
+    },
+    "gemma2": {
+      "depth": 24,
+      "d": "full_mean[24] of directions.pt of the registered Gemma run: the vector the registered k = 4 run added on the open units",
+      "B_and_C": "open_units of the registered Gemma run",
+      "C_plus_d_reference": "open_units C_plus_mean of the registered Gemma run"
+    }
+  },
+  "length_direction": {
+    "instructions": {"detailed": "\n\nPlease give a detailed, thorough answer.", "brief": "\n\nPlease keep your answer brief."},
+    "insertion": "appended to the text of the last user turn, in both the B and C prompt (replication/engine.py chat templates)",
+    "estimate": "l = mean over the model's own admitted v2.1-style histories (ordinary request) and both forms of h(detailed) - h(brief) at the last prompt token, at the model's capture depths; computed by exploratory/length_direction_multimodel.py before this registration and frozen, at the steering depth, into vectors.pt. None of these histories is an open unit."
+  },
+  "vectors_at_the_steering_depth": {
+    "d": "format direction",
+    "d_par": "(d . l_hat) l_hat",
+    "d_perp": "d - d_par",
+    "len": "l_hat scaled to |d|"
+  },
+  "site": "output of block <depth>; last prompt token at prefill and every generated token; alpha 1 (replication/engine.py with intervention/steer.py, as in the replication)",
+  "units": "the 81 open units of the replication with this model's regenerated histories (open_histories.jsonl); units the replication run excluded stay excluded",
+  "reuse": "B and C generations are taken from the registered replication run; the same engine reproduced token streams exactly across two RTX 4090 machines (12/12). C_plus_d is regenerated and compared with the stored C+mean stream as a reproducibility check; statistics use the regenerated C_plus_d.",
+  "conditions": {
+    "B": "native, no hook (reused)",
+    "C": "pasted, no hook (reused)",
+    "C_plus_d": "C + d",
+    "C_plus_dperp": "C + d_perp",
+    "C_minus_dperp": "C - d_perp",
+    "C_plus_dpar": "C + d_par",
+    "C_plus_len": "C + len"
+  },
+  "teacher_forced_kl": {"along_B_reference": ["C", "C_plus_d", "C_plus_dperp", "C_minus_dperp", "C_plus_dpar", "C_plus_len"]},
+  "dtype": "bfloat16",
+  "decoding": "greedy, batch 1, explicit positions",
+  "cap": 1024,
+  "length": "n = generated tokens excluding the stop token (all tokens at the cap), floored at 1",
+  "analysis": {
+    "per_model": "one decision per model, computed with length_control/summarize.py (stats, decide) unchanged",
+    "uncertainty": "history-cluster bootstrap, 4000 resamples, numpy seed 453, two-sided 95% percentile intervals",
+    "M_manipulation_check": "mean log n(C_plus_len) - log n(C); lower bound must be > 0, else the control is invalid for that model",
+    "L_perp": "mean log n(C_plus_dperp) - log n(C_minus_dperp)",
+    "S_len": "mean idx(KL_B(C_plus_len), KL_B(C_plus_d)), idx(x, y) = (x - y)/(x + y), 0 if both 0",
+    "decision": {
+      "invalid_length_control": "M lower bound <= 0",
+      "not_just_length": "M valid, L_perp lower bound > 0 and S_len lower bound > 0",
+      "mostly_length": "M valid, L_perp interval inside [-0.05, 0.05] and S_len upper bound <= 0.05",
+      "otherwise": "mixed"
+    }
+  },
+  "secondary": [
+    "cos(d, l) at the steering depth",
+    "length shifts of C_plus_d, C_plus_dpar, C_plus_len and C_plus_dperp relative to C",
+    "idx(KL_B(C_minus_dperp), KL_B(C_plus_dperp)) and idx(KL_B(C_plus_len), KL_B(C_plus_dperp))",
+    "C_plus_d token-stream agreement with the registered run",
+    "cap hits per condition"
+  ],
+  "not_claimed": "Answer quality, task accuracy, other depths, or that d is unrelated to verbosity. The depths were chosen after seeing the replication results (stated above)."
+}

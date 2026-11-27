@@ -1,0 +1,19 @@
+{
+  "family": "llama31",
+  "depth": 9,
+  "cos_d_l": 0.1156,
+  "norms": {
+    "d": 2.7,
+    "d_par": 0.312,
+    "d_perp": 2.682,
+    "len": 2.7
+  },
+  "l_file_sha256": "c70a47769f3a8a0b0b2bfd77c21a1329a5629cf2393449c47614d54d4af24614",
+  "l_pairs": 178,
+  "direction_source": "shallow/directions_shallow.pt",
+  "direction_source_sha256": "76f8cae299ec0242b1765e66287e7189e1d56661b61c46119577d7aec3594ec7",
+  "open_units_folder_sha256": "c92b1a3ed2dd27c7019a0908a70ff6fb14a5183b0d5e2b7f0a2f5cf89cee1b04",
+  "open_histories_sha256": "b72da1825611fcbaec3a717e43abf467a3bb9fc85e18b386918e473448f29631",
+  "c_plus_d_reference_folder_sha256": "6f4fb18168a8fce0255a567921c0f6f9934c68e781c9200608ada5cec8238792",
+  "vectors_sha256": "d54d434cb2ce285c6de5a8863831047a78a976052039709ababb02b4c690b466"
+}
