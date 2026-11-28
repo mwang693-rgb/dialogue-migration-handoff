@@ -1,0 +1,28 @@
+{
+  "status": "registered_before_generation",
+  "registered_utc": "2026-11-28T06:20:57.278818+00:00",
+  "review_note": "Registered after seeing the Qwen result of self-imitation v1 and the exploratory three-level analysis stated in the protocol (why_now); the design follows suggestions the user made after that result. Before this registration: (1) Llama's v1 rewrites (rewrites.jsonl, inputs only) were read for their lengths (mean log long/short words 2.37, no fallbacks); no Llama v1 answer or summary was opened; (2) a plumbing smoke test (--smoke 2, every cap 8 including the compact rewrite, no registration) ran on the GPU used for the run; at cap 8 no outcome is observable. Smoke output stays on the server (fmt-si/smoke-author). The compact prompt was not piloted.",
+  "protocol_sha256": "bda5adf1f781e1ad14b56732a4f0b00eb1bc39ee8bb906da7a5cd53003147dbe",
+  "open_units_sha256": "a9b686e6e8a8944989d24e455b115bc13640fc67727bd71ef89a522113bde2e3",
+  "inputs": {
+    "direction_sha256": "b8e00fe10a601d42679071f7083d9b78c2d8a6db78a3e64576505129f1f6334e",
+    "own_open_histories_sha256": "52efceddee40303eb4c95c11d582b8408c77694ce7b38bbfff7424db3ca725df",
+    "own_open_units_folder_sha256": "1cd47dc411910423afda4aab4b1e2544170af67d5460b9b1e0b27a7c893065da",
+    "other_open_histories_sha256": "b72da1825611fcbaec3a717e43abf467a3bb9fc85e18b386918e473448f29631",
+    "other_rewrites_sha256": "2fe6e28f7fed5b04c7acff48114ba1d987cfb755950c56b38d840f6c58ec5e38",
+    "v1_rewrites_sha256": "69b1b327343a437df3b2328839d89e17d5c3bfb26e3feb55318397167910ee0b",
+    "v1_units_folder_sha256": "6ff9d09b99154d0db35dc303c8c6ce487d0857a942340b7717fdfdf41378fa62"
+  },
+  "code_sha256": {
+    "self_imitation_author/run.py": "48433aa757ba19934e8b35d74d73fd75ec7f17b5a814d50dba37fed871dad0ec",
+    "self_imitation_author/summarize.py": "84b941d383f024d14817968fb68dc28e2bdd62da6114a15e920f22c60d905257",
+    "self_imitation_author/freeze.py": "04680107039235cc7ba82ef5025118ab58a90399361f88a895da6ef5ef4f19e7",
+    "transfer/summarize.py": "208e3405b4c5054987bcbfdf8ab14d9cc1abd545e1a8155f8e92ba231ebfcfb0",
+    "replication/engine.py": "e2c12cf3ba6cfd3daf64dcb0fdae44dc1b6e02f09b19e044f4b90461a361d5aa",
+    "replication/run.py": "eedef910616a4530993640253f67e281245abaaa3544eac012260fef198c9586",
+    "intervention/steer.py": "94db9754f70030048b1aa789bc8ffb069924d98b2adb9545d00f42de7b20a7e9",
+    "confirmation/common.py": "66e792b2499e5be63df7bdf0af02eb0fa5a7252dce7b02626f6002b1ebb24ceb",
+    "length_control_mm/build.py": "a39c367949067f1453b57d1703e035a5e8a5477ae1f7ca839f0f9fb869b53412"
+  },
+  "outputs_seen": 0
+}
