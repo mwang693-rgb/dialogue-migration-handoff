@@ -15,7 +15,7 @@ Every confirmatory step was registered (protocol, inputs and code hashed and com
 2. **The model clearly knows the difference.**
    - B and C states at the last prompt token are linearly separable (100% from layer 4 to layer 24).
    - The separation runs along one shared direction *d* = mean(B − C). It holds across rules and request types, and for other paste formats: Q/A labels (cos 0.96) and JSON (cos 0.86).
-   - Separability comes from an exploratory probe. The paste-format check was a secondary analysis in [intervention v1](reports/intervention-v1/README.md).
+   - Separability comes from an exploratory probe ([exploratory/probe](exploratory/probe/README.md)). The paste-format check was a secondary analysis in [intervention v1](reports/intervention-v1/README.md).
 3. **Adding d does not make pasted equal native.** At layer 16 with alpha 1 (its natural size, no tuning), the answer distribution moved further from native (gap closed G = −0.63; registered label *inconclusive*).
 4. **d controls answer length, out of sample.** Pasted answers are shorter. Adding d restores native length, subtracting d shortens answers, and a same-size random vector does neither. On 81 open-ended units from unrelated earlier experiments, L_sign = +0.355 [+0.256, +0.458] ([transfer v1](reports/transfer-v1/README.md), registered).
 5. **d is not simply a "be detailed" instruction direction** ([length control v1](reports/length-control-v1/README.md), registered).

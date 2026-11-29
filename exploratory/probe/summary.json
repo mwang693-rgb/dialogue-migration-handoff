@@ -1,0 +1,121 @@
+{
+  "ordinary": {
+    "status": "exploratory; not the preregistered section-10 probe",
+    "request_type": "ordinary",
+    "input": "activations.pt",
+    "input_sha256": "c6ec89f3875b434cd406533bd860295b3a10011b30f697f096dfd5a7d498ad92",
+    "sources": 120,
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6",
+    "presets": {
+      "lr_C": 0.1,
+      "lr_max_iter": 3000,
+      "folds": 5,
+      "fold_salt": "intervention-v1",
+      "label": "nat (B) = 1, flat (C) = 0",
+      "position": "last prompt token",
+      "skipped_layers": {
+        "0": "B and C share the same last token, so layer-0 states are identical"
+      }
+    },
+    "cv_accuracy": {
+      "4": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "8": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "12": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "16": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "20": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "24": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 0.9625,
+        "paired_sign": 1.0
+      },
+      "28": {
+        "lr_test_acc": 0.975,
+        "mean_diff_test_acc": 0.5916666666666667,
+        "paired_sign": 1.0
+      }
+    },
+    "directions_check": {
+      "directions_sha256": "26da92494e3561e316594b51578c294e012c24b8f5dc4eae0bb9001891f1220f",
+      "max_abs_diff_layer16_fold_means": 7.947285984855057e-08
+    }
+  },
+  "change": {
+    "status": "exploratory; not the preregistered section-10 probe",
+    "request_type": "change",
+    "input": "activations_change.pt",
+    "input_sha256": "13213df4f86d595df80ce5065d696325b0a34f6c9ec03e200c6055e46d56f062",
+    "sources": 120,
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6",
+    "presets": {
+      "lr_C": 0.1,
+      "lr_max_iter": 3000,
+      "folds": 5,
+      "fold_salt": "intervention-v1",
+      "label": "nat (B) = 1, flat (C) = 0",
+      "position": "last prompt token",
+      "skipped_layers": {
+        "0": "B and C share the same last token, so layer-0 states are identical"
+      }
+    },
+    "cv_accuracy": {
+      "4": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "8": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "12": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "16": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 1.0,
+        "paired_sign": 1.0
+      },
+      "20": {
+        "lr_test_acc": 1.0,
+        "mean_diff_test_acc": 0.9958333333333333,
+        "paired_sign": 1.0
+      },
+      "24": {
+        "lr_test_acc": 0.9916666666666667,
+        "mean_diff_test_acc": 0.9708333333333333,
+        "paired_sign": 1.0
+      },
+      "28": {
+        "lr_test_acc": 0.8708333333333333,
+        "mean_diff_test_acc": 0.7,
+        "paired_sign": 1.0
+      }
+    },
+    "directions_check": null
+  }
+}
