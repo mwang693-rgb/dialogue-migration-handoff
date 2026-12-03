@@ -1,0 +1,11 @@
+{
+  "request_type": "change",
+  "sources": 120,
+  "fold_salt": "intervention-v1",
+  "accuracy": {
+    "length_only": 0.5291666666666667,
+    "turn_count_only": 1.0,
+    "length_plus_turn_counts": 1.0
+  },
+  "turn_count_disjoint_sources": "120/120"
+}
