@@ -1,0 +1,21 @@
+{
+  "study": "probe-null-v1",
+  "status": "registered in PREREGISTRATION.md; run on CPU from the confirmation-v2.1 activations",
+  "observed_accuracy": 1.0,
+  "selected_layer_per_fold": [
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "null": {
+    "n_permutations": 199,
+    "null_mean": 0.49909268565047465,
+    "null_sd": 0.02981324403138319,
+    "null_q95": 0.5597222222222221,
+    "n_null_ge_observed": 0,
+    "p_value": 0.005
+  },
+  "method": "199 source-wise native/pasted label swaps, applied identically at every layer; each permutation reruns layer selection, hyperparameter selection and evaluation. p = (1 + #{null >= observed}) / 200."
+}
