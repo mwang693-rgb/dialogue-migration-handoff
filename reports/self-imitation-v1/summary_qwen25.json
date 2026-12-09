@@ -1,0 +1,227 @@
+{
+  "family": "qwen25",
+  "depth": 16,
+  "n_units": 81,
+  "excluded": [],
+  "manipulation_check": {
+    "mean_log_long_over_short": 2.759,
+    "threshold": 1.099,
+    "valid": true
+  },
+  "tests": {
+    "T1_mode_format": {
+      "point": -0.051461808150978346,
+      "ci": [
+        -0.17170471438305782,
+        0.0587641960657818
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "T2_mode_steering": {
+      "point": 0.27492860769294386,
+      "ci": [
+        0.05908943455372559,
+        0.45458895010837236
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "T3_imitation_format": {
+      "point": 0.2100932275940926,
+      "ci": [
+        0.0799171485916459,
+        0.3446903095614629
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "T4_imitation_steering": {
+      "point": 0.05670966558321971,
+      "ci": [
+        -0.1307385801646005,
+        0.2700982050665581
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    }
+  },
+  "decision": {
+    "mode_supported": false,
+    "imitation_supported": false,
+    "outcome": "neither"
+  },
+  "secondary": {
+    "tests_95": {
+      "T1_mode_format": {
+        "point": -0.051461808150978346,
+        "ci": [
+          -0.15458296807103883,
+          0.04468889887664511
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "T2_mode_steering": {
+        "point": 0.27492860769294386,
+        "ci": [
+          0.08628735300100882,
+          0.43592146317610203
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "T3_imitation_format": {
+        "point": 0.2100932275940926,
+        "ci": [
+          0.09701265640348332,
+          0.32716667127953325
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "T4_imitation_steering": {
+        "point": 0.05670966558321971,
+        "ci": [
+          -0.10688937376650896,
+          0.24716688412068263
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      }
+    },
+    "tests_97_5_short_at_most_third": {
+      "T1_mode_format": {
+        "point": -0.034476759784049314,
+        "ci": [
+          -0.15832229141298965,
+          0.0807720518807736
+        ],
+        "level": 97.5,
+        "n_units": 76,
+        "n_histories": 59
+      },
+      "T2_mode_steering": {
+        "point": 0.3397560738326363,
+        "ci": [
+          0.15907800859753599,
+          0.5060148123703441
+        ],
+        "level": 97.5,
+        "n_units": 76,
+        "n_histories": 59
+      },
+      "T3_imitation_format": {
+        "point": 0.21284919665882038,
+        "ci": [
+          0.08256540223128007,
+          0.3553831769986899
+        ],
+        "level": 97.5,
+        "n_units": 76,
+        "n_histories": 59
+      },
+      "T4_imitation_steering": {
+        "point": 0.007935565795553755,
+        "ci": [
+          -0.1617743294574268,
+          0.20100316419319345
+        ],
+        "level": 97.5,
+        "n_units": 76,
+        "n_histories": 59
+      }
+    },
+    "n_short_at_most_third": 76,
+    "gap_long": {
+      "point": 0.15863141944311426,
+      "ci": [
+        0.07015086418207865,
+        0.24764745391238657
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "steer_long": {
+      "point": 0.33163827327616363,
+      "ci": [
+        0.22085773212638204,
+        0.42965953087538583
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "C_long_minus_short": {
+      "point": 0.9080939756626923,
+      "ci": [
+        0.7063718632110655,
+        1.1166110458706284
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "B_long_minus_short": {
+      "point": 1.1181872032567848,
+      "ci": [
+        0.9093085342002666,
+        1.3302702951646093
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "numbers_kept": {
+      "short": 0.181,
+      "long": 0.615
+    },
+    "fallbacks": 0,
+    "mean_tokens": {
+      "short": {
+        "B": 256.77777777777777,
+        "C": 255.679012345679,
+        "C_plus_d": 298.81481481481484,
+        "C_minus_d": 239.23456790123456
+      },
+      "long": {
+        "B": 547.3827160493827,
+        "C": 476.3703703703704,
+        "C_plus_d": 549.7407407407408,
+        "C_minus_d": 376.01234567901236
+      }
+    },
+    "original_history": {
+      "gap": {
+        "point": 0.176895342028624,
+        "ci": [
+          0.09833689304374725,
+          0.26375083878532996
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "steer": {
+        "point": 0.35282143027815377,
+        "ci": [
+          0.22243346481171988,
+          0.473174431899765
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      }
+    }
+  },
+  "note": "Decision per protocol (97.5% intervals, two families per model). Everything under secondary is descriptive."
+}

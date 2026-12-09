@@ -5,7 +5,7 @@ A conversation can be carried over in two ways:
 - **B, native:** replay it as real chat turns.
 - **C, pasted:** paste its transcript ("User: … / Assistant: …") into a single user message.
 
-This repository asks whether the model treats the two differently, and whether that difference is visible inside it. The main model is **Qwen2.5-7B-Instruct** (BF16, greedy decoding). A replication on Llama-3.1-8B-Instruct and Gemma-2-9B-it is running.
+This repository asks whether the model treats the two differently, and whether that difference is visible inside it. The main model is **Qwen2.5-7B-Instruct** (BF16, greedy decoding). Replications on Llama-3.1-8B-Instruct and Gemma-2-9B-it are finished.
 
 Every confirmatory step was registered (protocol, inputs and code hashed and committed) before any of its outputs existed. Exploratory results are labelled as exploratory.
 
@@ -35,7 +35,10 @@ Every confirmatory step was registered (protocol, inputs and code hashed and com
 | 3 | Transfer v1 | Does the length effect hold on unseen tasks? | registered | [transfer/](transfer/README.md) | [report](reports/transfer-v1/README.md) |
 | 4 | Length control v1 | Is d just a verbosity knob? | registered | [length_control/](length_control/README.md) | [report](reports/length-control-v1/README.md) |
 | – | Format subspace | Which part of B − C is shared, by layer? | exploratory | [exploratory/](exploratory/README.md) | [report](reports/format-subspace/README.md) |
-| 5 | Multi-model replication | Do 1–4 hold in Llama-3.1-8B and Gemma-2-9B? | registered, running | [replication/](replication/README.md) | pending |
+| 5 | Multi-model replication | Do 1–4 hold in Llama-3.1-8B and Gemma-2-9B? | registered | [replication/](replication/README.md) | [k = 4](reports/replication-v1/README.md), [k = 2 follow-up](reports/replication-shallow/README.md) |
+| 6 | Length control, multi-model | Is d just a verbosity knob in Llama and Gemma? | registered | [length_control_mm/](length_control_mm/README.md) | [report](reports/length-control-mm/README.md) |
+| 7 | Self-imitation v1 | Conversation mode or self-imitation? | registered | [self_imitation/](self_imitation/README.md) | [report](reports/self-imitation-v1/README.md) |
+| 8 | Self-imitation, authorship | Does it matter who wrote the history? | registered | [self_imitation_author/](self_imitation_author/README.md) | [report](reports/self-imitation-author/README.md) |
 
 All registrations, with their commits, are listed in [docs/registrations](docs/registrations/README.md).
 

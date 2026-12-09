@@ -1,0 +1,364 @@
+{
+  "family": "qwen25",
+  "depth": 16,
+  "n_units": 81,
+  "excluded": [],
+  "manipulation_check": {
+    "mean_x_other_long_minus_short": 2.359,
+    "threshold": 1.099,
+    "valid": true
+  },
+  "tests": {
+    "A1_own_minus_other": {
+      "point": -0.04372662712698985,
+      "ci": [
+        -0.09938816332032266,
+        0.012090029073058887
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "A2_other_slope": {
+      "point": 0.12539794737174215,
+      "ci": [
+        0.07086435158376127,
+        0.1780028622875883
+      ],
+      "level": 97.5,
+      "n_units": 81,
+      "n_histories": 64
+    }
+  },
+  "decision": {
+    "outcome": "any_author"
+  },
+  "secondary": {
+    "tests_95": {
+      "A1_own_minus_other": {
+        "point": -0.04372662712698985,
+        "ci": [
+          -0.09163599117023591,
+          0.005201639135086432
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "A2_other_slope": {
+        "point": 0.12539794737174215,
+        "ci": [
+          0.07777676900984852,
+          0.17225572087781554
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      }
+    },
+    "slope_own": {
+      "point": 0.0816713202447523,
+      "ci": [
+        0.04036953432497942,
+        0.12463931659371282
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "slope_other": {
+      "point": 0.12539794737174215,
+      "ci": [
+        0.07777676900984852,
+        0.17225572087781554
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "steer_slope_own": {
+      "point": 0.013145718078899155,
+      "ci": [
+        -0.03560311709349949,
+        0.06767416572413272
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "steer_slope_other": {
+      "point": 0.042958082533740366,
+      "ci": [
+        -0.019409543219963382,
+        0.1070214131209433
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "steer_slope_own_minus_other": {
+      "point": -0.0298123644548412,
+      "ci": [
+        -0.10436449733796421,
+        0.04091988679081191
+      ],
+      "level": 95,
+      "n_units": 81,
+      "n_histories": 64
+    },
+    "unconstrained": {
+      "n": 69,
+      "A1_own_minus_other": {
+        "point": -0.05122589360147395,
+        "ci": [
+          -0.10455371337367715,
+          1.352712334825134e-05
+        ],
+        "level": 95,
+        "n_units": 69,
+        "n_histories": 52
+      },
+      "A2_other_slope": {
+        "point": 0.13673161245993054,
+        "ci": [
+          0.08358784977065685,
+          0.1890130119570731
+        ],
+        "level": 95,
+        "n_units": 69,
+        "n_histories": 52
+      },
+      "slope_own": {
+        "point": 0.0855057188584566,
+        "ci": [
+          0.042362958025528155,
+          0.12956979199418592
+        ],
+        "level": 95,
+        "n_units": 69,
+        "n_histories": 52
+      },
+      "steer_slope_other": {
+        "point": 0.04053672425847398,
+        "ci": [
+          -0.022970277867517742,
+          0.10768604095410864
+        ],
+        "level": 95,
+        "n_units": 69,
+        "n_histories": 52
+      }
+    },
+    "levels": {
+      "other_short": {
+        "mean_words": 38.7,
+        "gap": {
+          "point": -0.09805333957039941,
+          "ci": [
+            -0.19563460244473457,
+            -0.004078788469196206
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.25750947240714217,
+          "ci": [
+            0.1147964357928248,
+            0.38706774425011425
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 5.153,
+        "mean_logC": 5.251
+      },
+      "other_original": {
+        "mean_words": 211.6,
+        "gap": {
+          "point": 0.15338611656393564,
+          "ci": [
+            0.07891369063096033,
+            0.22984687069207393
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.33470445929595366,
+          "ci": [
+            0.18361360016444367,
+            0.46430330243207607
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 5.932,
+        "mean_logC": 5.779
+      },
+      "other_long": {
+        "mean_words": 409.6,
+        "gap": {
+          "point": 0.18758426241579504,
+          "ci": [
+            0.10934754496796047,
+            0.2664114610937197
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.3824867346690834,
+          "ci": [
+            0.2662015223781553,
+            0.4916436974086147
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 6.167,
+        "mean_logC": 5.979
+      },
+      "own_short": {
+        "mean_words": 22.6,
+        "gap": {
+          "point": -0.051461808150978346,
+          "ci": [
+            -0.15458296807103883,
+            0.04468889887664511
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.27492860769294386,
+          "ci": [
+            0.08628735300100882,
+            0.43592146317610203
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 5.008,
+        "mean_logC": 5.059
+      },
+      "own_compact": {
+        "mean_words": 75.3,
+        "gap": {
+          "point": 0.063863113692099,
+          "ci": [
+            -0.003941201579902759,
+            0.1332500558803829
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.4047838280197718,
+          "ci": [
+            0.278637111312269,
+            0.5263826121749391
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 5.357,
+        "mean_logC": 5.293
+      },
+      "own_original": {
+        "mean_words": 169.8,
+        "gap": {
+          "point": 0.176895342028624,
+          "ci": [
+            0.09833689304374725,
+            0.26375083878532996
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.35282143027815377,
+          "ci": [
+            0.22243346481171988,
+            0.473174431899765
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 5.785,
+        "mean_logC": 5.608
+      },
+      "own_long": {
+        "mean_words": 376.0,
+        "gap": {
+          "point": 0.15863141944311426,
+          "ci": [
+            0.07015086418207865,
+            0.24764745391238657
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "steer": {
+          "point": 0.33163827327616363,
+          "ci": [
+            0.22085773212638204,
+            0.42965953087538583
+          ],
+          "level": 95,
+          "n_units": 81,
+          "n_histories": 64
+        },
+        "mean_logB": 6.126,
+        "mean_logC": 5.967
+      }
+    },
+    "compact": {
+      "numbers_kept": 0.877,
+      "fallbacks": 0,
+      "gap_compact_minus_short": {
+        "point": 0.11532492184307734,
+        "ci": [
+          0.005099538192052705,
+          0.2254846001484106
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      },
+      "gap_original_minus_compact": {
+        "point": 0.11303222833652496,
+        "ci": [
+          0.032378809027474094,
+          0.19480097617225442
+        ],
+        "level": 95,
+        "n_units": 81,
+        "n_histories": 64
+      }
+    },
+    "reproducibility": {
+      "identical_text": {
+        "B": 81,
+        "C": 81
+      },
+      "n": 81,
+      "mean_gap_registered": 0.177,
+      "mean_gap_here": 0.177
+    }
+  },
+  "note": "Decision per protocol (97.5% intervals, two tests). Everything under secondary is descriptive."
+}

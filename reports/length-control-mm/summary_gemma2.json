@@ -1,0 +1,125 @@
+{
+  "family": "gemma2",
+  "depth": 24,
+  "cos_d_l": 0.0789056915105949,
+  "n_units": 81,
+  "decision": "mixed",
+  "M": {
+    "point": 0.5353650804678743,
+    "ci": [
+      0.41344868200821944,
+      0.6547579432863696
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "L_perp": {
+    "point": 0.017177192876864214,
+    "ci": [
+      -0.04337793013824367,
+      0.08101909819895967
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "S_len": {
+    "point": 0.3788695470162811,
+    "ci": [
+      0.32683498671396544,
+      0.4278666022678145
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "shift_d": {
+    "point": 0.03761082277440301,
+    "ci": [
+      0.0005665610657366733,
+      0.0752877443343253
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "shift_dperp": {
+    "point": 0.020645016398644488,
+    "ci": [
+      -0.022815880223063943,
+      0.06369493266296197
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "shift_dpar": {
+    "point": 0.05802731939001797,
+    "ci": [
+      0.033217402805226275,
+      0.08614074567729234
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "length_B_minus_C": {
+    "point": 0.0950354246823038,
+    "ci": [
+      0.02786788146026061,
+      0.15818852778770165
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "S_sign_perp": {
+    "point": 0.06490175067177989,
+    "ci": [
+      0.028365688984473364,
+      0.10186153645953018
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "S_len_vs_perp": {
+    "point": 0.39193085703167996,
+    "ci": [
+      0.3395123898105094,
+      0.4409655361963764
+    ],
+    "level": 95,
+    "n_units": 81,
+    "n_histories": 64
+  },
+  "mean_kl_along_B": {
+    "C": 0.045140607503852175,
+    "C_plus_d": 0.08614291500783076,
+    "C_plus_dperp": 0.08363235306374177,
+    "C_minus_dperp": 0.10102219927055692,
+    "C_plus_dpar": 0.04519348908474462,
+    "C_plus_len": 0.22054845265135814
+  },
+  "mean_tokens": {
+    "B": 199.98765432098764,
+    "C": 193.06172839506172,
+    "C_plus_d": 198.19753086419752,
+    "C_plus_dperp": 193.71604938271605,
+    "C_minus_dperp": 195.77777777777777,
+    "C_plus_dpar": 202.93827160493828,
+    "C_plus_len": 326.3703703703704
+  },
+  "cap_hits": {
+    "B": 0,
+    "C": 0,
+    "C_plus_d": 0,
+    "C_plus_dperp": 0,
+    "C_minus_dperp": 0,
+    "C_plus_dpar": 0,
+    "C_plus_len": 1
+  },
+  "c_plus_d_identical_to_registered": 81,
+  "note": "Decision per protocol (95% intervals). Everything except the decision and its three inputs is secondary."
+}
