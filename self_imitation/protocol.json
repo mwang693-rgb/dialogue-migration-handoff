@@ -1,0 +1,59 @@
+{
+  "status": "reviewed",
+  "version": "self-imitation-vs-mode-v1",
+  "question": "Why does the native-minus-pasted format direction d lengthen answers? Two competing accounts. (A) Conversation mode: native role turns put the model into a mode that writes longer by default, whatever the history looks like. (B) Self-imitation: in native role turns the model treats the history's assistant replies as its own and continues at their length; d controls how strongly it does so. The test manipulates the length of the history's assistant replies (very short vs very long rewrites with the same content) and measures whether the native-minus-pasted length gap and the effect of d survive with very short history replies (A) and grow with history reply length (B).",
+  "why_now": "Registered after (1) the multi-model replication and length controls (Qwen layer 16 and Llama layer 9 are the depths where d reliably lengthens open-ended answers), and (2) an exploratory pre-check on saved outputs (exploratory/self_imitation_precheck.py): in Qwen the native-minus-pasted gap rises with the length of the history's assistant replies (within-rule slope +0.092 [0.019, 0.170] on v2.1-style units; within-pool +0.078 [0.032, 0.125] on transfer units); Llama was directionally consistent on open units but not significant; Gemma showed nothing. No rewritten history and no answer under a rewritten history exists yet.",
+  "models": {
+    "qwen25": {"depth": 16, "d": "full_mean[16] of directions.pt of the registered Qwen replication run (the vector it added on the open units)", "run": "registered Qwen replication run"},
+    "llama31": {"depth": 9, "d": "full_mean of shallow/directions_shallow.pt of the registered Llama run (the vector the k = 2 follow-up added on the open units)", "run": "registered Llama replication run"}
+  },
+  "units": "the 81 open units with each model's regenerated histories (open_histories.jsonl of its registered run); units excluded there stay excluded; a unit whose rewritten B or C prompt exceeds the family's max_context minus the cap is excluded and counted",
+  "rewrites": {
+    "who": "the same model, greedy, one independent single-turn native request per assistant reply of the history (replication/engine.py Engine.prompt with an empty history, i.e. the same system prompt and chat template as every B prompt)",
+    "short_prompt": "Rewrite the following reply so that it is only one or two sentences long. Keep its main point and conclusion. Do not add any new information. Output only the rewritten reply.\n\nReply:\n[[REPLY]]",
+    "long_prompt": "Rewrite the following reply as a longer, more detailed version of three to four paragraphs. Keep exactly the same information, points and conclusions, and do not add new facts or claims; only elaborate on what is already there. Output only the rewritten reply.\n\nReply:\n[[REPLY]]",
+    "caps": {"short": 160, "long": 2048},
+    "fallback": "if a rewrite is empty after stripping, the original reply is kept and the event is logged",
+    "user_turns": "unchanged"
+  },
+  "conditions_per_history_version": {
+    "B": "native, no hook",
+    "C": "pasted, no hook",
+    "C_plus_d": "C + d at the model's depth",
+    "C_minus_d": "C - d at the model's depth"
+  },
+  "history_versions": ["short", "long"],
+  "site": "output of block <depth>; last prompt token at prefill and every generated token; alpha 1 (replication/engine.py with intervention/steer.py)",
+  "dtype": "bfloat16",
+  "decoding": "greedy, batch 1, explicit positions",
+  "cap": 1024,
+  "length": "n = generated tokens excluding the stop token (all tokens at the cap), floored at 1",
+  "analysis": {
+    "per_model": "one set of four tests per model",
+    "quantities": {
+      "gap_v": "log n(B_v) - log n(C_v) for history version v",
+      "steer_v": "log n(C_plus_d_v) - log n(C_minus_d_v)"
+    },
+    "tests": {
+      "T1_mode_format": "mean gap_short",
+      "T2_mode_steering": "mean steer_short",
+      "T3_imitation_format": "mean (gap_long - gap_short)",
+      "T4_imitation_steering": "mean (steer_long - steer_short)"
+    },
+    "uncertainty": "history-cluster bootstrap, 4000 resamples, numpy seed 453, two-sided 97.5% percentile intervals (two families per model)",
+    "manipulation_check": "mean over units of log(mean words of the long history's assistant replies) - log(mean words of the short history's assistant replies) must exceed log 3; otherwise the model's result is invalid",
+    "decision_per_model": {
+      "mode_supported": "T1 and T2 lower bounds > 0",
+      "imitation_supported": "T3 and T4 lower bounds > 0",
+      "outcome": "both if both are supported; mode_only; imitation_only; neither"
+    }
+  },
+  "secondary": [
+    "each test with 95% intervals; T1-T4 restricted to units whose short rewrite is at most a third of the original length",
+    "C_long vs C_short and B_long vs B_short length differences (how much each format follows the history length)",
+    "the original-history condition of the registered run (B, C, C+mean, C-mean) as a third point between short and long",
+    "rewrite lengths, fallbacks and the share of the original reply's numbers kept in each rewrite (content-preservation proxy)",
+    "per-pool versions"
+  ],
+  "not_claimed": "Task accuracy, answer quality, other depths or models; rewrites are the model's own paraphrases presented as its earlier turns, not its original samples."
+}

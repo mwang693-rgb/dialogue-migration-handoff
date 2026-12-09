@@ -1,0 +1,61 @@
+{
+  "status": "registered_before_generation",
+  "registered_utc": "2026-11-27T22:39:34.495353+00:00",
+  "review_note": "Registered before any full generation. Depths (Llama 9, Gemma 24) were chosen after seeing the replication results, as stated in the protocol. The length directions l were computed beforehand by exploratory/length_direction_multimodel.py (forward passes on each model's own v2.1-style histories, no generation); only their cosines with d were looked at. A plumbing smoke test (--smoke 2, cap 8, no registration) ran on 2 open units per model before this registration: at cap 8 no length outcome is observable, but its teacher-forced KL along the full B answer was computed for those 2 units (smoke S_len: Llama +0.06, Gemma +0.39 on 2 units). Smoke outputs are kept on the server as smoke-llama31 and smoke-gemma2.",
+  "protocol_sha256": "af781a970bb203ac73a4fabb5523c409fc736f787585b9618d8f28e05883fd27",
+  "open_units_sha256": "a9b686e6e8a8944989d24e455b115bc13640fc67727bd71ef89a522113bde2e3",
+  "inputs": {
+    "llama31": {
+      "family": "llama31",
+      "depth": 9,
+      "cos_d_l": 0.1156,
+      "norms": {
+        "d": 2.7,
+        "d_par": 0.312,
+        "d_perp": 2.682,
+        "len": 2.7
+      },
+      "l_file_sha256": "c70a47769f3a8a0b0b2bfd77c21a1329a5629cf2393449c47614d54d4af24614",
+      "l_pairs": 178,
+      "direction_source": "shallow/directions_shallow.pt",
+      "direction_source_sha256": "76f8cae299ec0242b1765e66287e7189e1d56661b61c46119577d7aec3594ec7",
+      "open_units_folder_sha256": "c92b1a3ed2dd27c7019a0908a70ff6fb14a5183b0d5e2b7f0a2f5cf89cee1b04",
+      "open_histories_sha256": "b72da1825611fcbaec3a717e43abf467a3bb9fc85e18b386918e473448f29631",
+      "c_plus_d_reference_folder_sha256": "6f4fb18168a8fce0255a567921c0f6f9934c68e781c9200608ada5cec8238792",
+      "vectors_sha256": "d54d434cb2ce285c6de5a8863831047a78a976052039709ababb02b4c690b466"
+    },
+    "gemma2": {
+      "family": "gemma2",
+      "depth": 24,
+      "cos_d_l": 0.0789,
+      "norms": {
+        "d": 78.986,
+        "d_par": 6.232,
+        "d_perp": 78.74,
+        "len": 78.986
+      },
+      "l_file_sha256": "ecd22ae7ae4bfa1b9a7298efb4a238615837a92e6b0c6613dce2029669dc97b5",
+      "l_pairs": 240,
+      "direction_source": "directions.pt",
+      "direction_source_sha256": "8ca486dfd4cca8b8e149a1a02da3871f7a986ef225b94882fd20fc87cadceadc",
+      "open_units_folder_sha256": "5333ccd2de5ea3f8f167b8b626e49c0a7235d17ac3dc0ec1d80a5364a9636d99",
+      "open_histories_sha256": "be712baf5baff9191cb5c5b4914cd8ba73dc6bdd43ab2204ca0e85753b84fcc3",
+      "c_plus_d_reference_folder_sha256": "5333ccd2de5ea3f8f167b8b626e49c0a7235d17ac3dc0ec1d80a5364a9636d99",
+      "vectors_sha256": "3deb6c1ec613d1d037914b75a19d3ee491151813af27eb434500a8ed6abff44f"
+    }
+  },
+  "code_sha256": {
+    "length_control_mm/build.py": "a39c367949067f1453b57d1703e035a5e8a5477ae1f7ca839f0f9fb869b53412",
+    "length_control_mm/freeze.py": "c506d9d87b2c0c3622524eb9c6f55638b9a7b313387f525a3f72bd7486bed66b",
+    "length_control_mm/run.py": "59f96d87cbc82b14ea4882feb44c376f1fda91a5d3e2c28956c8ceaa6d0db059",
+    "length_control_mm/summarize.py": "46e0c857d60d2d4542cc4a700bb59b2ff8907e11615c1a7c2b9799eca5f53e52",
+    "length_control/summarize.py": "2cebc321ad5d45b623758ae2408f0cc95f12e8850330b1e92b21069d275177d7",
+    "transfer/summarize.py": "208e3405b4c5054987bcbfdf8ab14d9cc1abd545e1a8155f8e92ba231ebfcfb0",
+    "replication/engine.py": "e2c12cf3ba6cfd3daf64dcb0fdae44dc1b6e02f09b19e044f4b90461a361d5aa",
+    "replication/run.py": "eedef910616a4530993640253f67e281245abaaa3544eac012260fef198c9586",
+    "intervention/steer.py": "94db9754f70030048b1aa789bc8ffb069924d98b2adb9545d00f42de7b20a7e9",
+    "confirmation/common.py": "66e792b2499e5be63df7bdf0af02eb0fa5a7252dce7b02626f6002b1ebb24ceb",
+    "exploratory/length_direction_multimodel.py": "d286bf9edd3b34244f4d6516cd09fb4c7145ea2ba729d0ee9556a57370155cca"
+  },
+  "outputs_seen": 0
+}
