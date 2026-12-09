@@ -1,0 +1,51 @@
+{
+  "status": "reviewed",
+  "version": "self-imitation-authorship-v1",
+  "question": "In Qwen2.5-7B the native-minus-pasted length gap follows the length of the history's assistant replies (self-imitation v1: the gap is absent with very short replies and present with original and long ones), while the effect of the format direction d does not depend on that length. Does the gap follow history reply length only when the replies are the model's own? Second, descriptive: does a compact rewrite that keeps every fact behave like the short rewrite (length matters) or like the original (lost content mattered)?",
+  "why_now": "Registered after seeing the Qwen result of self-imitation v1 (registered 69abba9; outcome neither: T1 gap_short -0.051 [-0.172, +0.059], T2 steer_short +0.275 [+0.059, +0.455], T3 +0.210 [+0.080, +0.345], T4 +0.057 [-0.131, +0.270]) and an exploratory three-level analysis (exploratory/self_imitation_dose.py: within-unit slope of the gap on log prior-reply words +0.082 [+0.040, +0.125], slope of the steering effect +0.013 [-0.036, +0.068]). This follow-up was suggested by the user after that result: the self-imitation account predicts the gap tracks the model's own replies, and the short rewrites dropped content (18% of numbers kept). Llama v1 outcomes were not seen before this registration; only Llama's rewrites (inputs) were read.",
+  "model": {"family": "qwen25", "depth": 16, "d": "full_mean[16] of directions.pt of the registered Qwen replication run, the vector used in self-imitation v1"},
+  "units": "the 81 open units of self-imitation v1; units excluded there stay excluded; a unit whose B or C prompt at any level exceeds max_context minus the cap is excluded and counted",
+  "histories": {
+    "own_original": "Qwen's regenerated history (open_histories.jsonl of the registered Qwen replication run), regenerated here as a within-run anchor",
+    "own_short, own_long": "Qwen's own short and long rewrites; answers are taken from the registered self-imitation v1 Qwen run (same machine, same code path, same d)",
+    "own_compact": "new: every assistant reply of Qwen's history rewritten by Qwen with compact_prompt (greedy, single-turn native request, cap 1024, same procedure as v1 rewrites)",
+    "other_original": "Llama-3.1-8B's regenerated history for the same unit (open_histories.jsonl of the registered Llama replication run). The user turns are identical to Qwen's for all 64 histories",
+    "other_short, other_long": "Llama's short and long rewrites of its own history from self-imitation v1 (rewrites.jsonl of the v1 Llama run)",
+    "user_turns": "unchanged; only assistant replies differ between levels"
+  },
+  "compact_prompt": "Rewrite the following reply as compactly as possible. Keep every fact, number, name, step and conclusion, and do not add anything new. Remove only repetition, filler, formatting and elaboration. Output only the rewritten reply.\n\nReply:\n[[REPLY]]",
+  "fallback": "if a compact rewrite is empty after stripping, the original reply is kept and the event is logged",
+  "levels_generated_here": ["other_short", "other_original", "other_long", "own_original", "own_compact"],
+  "conditions_per_level": {"B": "native, no hook", "C": "pasted, no hook", "C_plus_d": "C + d at block 16", "C_minus_d": "C - d at block 16"},
+  "site": "output of block 16; last prompt token at prefill and every generated token; alpha 1 (replication/engine.py with intervention/steer.py)",
+  "dtype": "bfloat16",
+  "decoding": "greedy, batch 1, explicit positions",
+  "cap": 1024,
+  "length": "n = generated tokens excluding the stop token (all tokens at the cap), floored at 1",
+  "analysis": {
+    "x": "log of the mean word count (whitespace split, floored at 1) of the assistant replies of the history at that level",
+    "gap": "log n(B) - log n(C) at a level",
+    "steer": "log n(C_plus_d) - log n(C_minus_d) at a level",
+    "slope": "per unit, ordinary least squares slope of gap on x over three levels: own = (own_short, own_original, own_long), other = (other_short, other_original, other_long)",
+    "tests": {
+      "A1_own_minus_other": "mean over units of (slope_own - slope_other)",
+      "A2_other_slope": "mean over units of slope_other"
+    },
+    "uncertainty": "history-cluster bootstrap, 4000 resamples, numpy seed 453, two-sided 97.5% percentile intervals (two tests)",
+    "manipulation_check": "mean over units of x(other_long) - x(other_short) must exceed log 3; otherwise the result is invalid",
+    "decision": {
+      "own_only": "A1 lower bound > 0 and A2 lower bound <= 0 (the gap tracks reply length only for the model's own replies)",
+      "any_author": "A2 lower bound > 0 and A1 lower bound <= 0 (it tracks the length of any assistant reply)",
+      "partial": "A1 and A2 lower bounds > 0 (it tracks both, more strongly for its own)",
+      "inconclusive": "neither lower bound > 0"
+    }
+  },
+  "secondary": [
+    "each test with 95% intervals; slope_own and slope_other separately; the same tests on units without an explicit length, count or JSON constraint (regex of exploratory/self_imitation_dose.py)",
+    "steering: per-unit slopes of steer on x for own and other and their difference; steer at every level",
+    "gap and steer at every level; mean B and C lengths at every level",
+    "compact (descriptive): x, numbers-kept proxy, gap and steer at own_compact, compared with own_short and own_original",
+    "reproducibility: own_original here against the original-history condition of the registered Qwen replication run (share of identical B and C texts, mean gap in both)"
+  ],
+  "not_claimed": "Task accuracy, answer quality, other models or depths. 'Other' means one other model (Llama-3.1-8B), not authorship in general; its replies also differ in style and length from Qwen's, which the x axis handles only for length."
+}

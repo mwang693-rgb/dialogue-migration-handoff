@@ -1,0 +1,33 @@
+{
+  "status": "registered_before_generation",
+  "registered_utc": "2026-11-28T02:02:31.219522+00:00",
+  "review_note": "Registered before generating any answer under a rewritten history. Motivated by the exploratory pre-check stated in the protocol (why_now); the models and depths are those where d reliably lengthened open-ended answers in earlier registered runs. Before this registration: (1) a plumbing smoke test (--smoke 2, every cap 8, no registration) ran for both models; at cap 8 no outcome is observable and this design computes no teacher-forced quantities; (2) the rewrite prompts were piloted at full length on the first assistant reply of 2 Qwen histories (rewrites only, no final answers): short versions were 26-31 words, long versions 321 and 675 words; the second long version hit the 1024-token cap mid-sentence, so the long-rewrite cap was raised to 2048 before registration. Smoke and pilot outputs stay on the server (fmt-si/smoke-*, fmt-si/rewrite_pilot.json).",
+  "protocol_sha256": "8c16e9532adf9f322a8e716ab151dcda52e7bb5ad4d236da8a6cfdb04b2815b0",
+  "open_units_sha256": "a9b686e6e8a8944989d24e455b115bc13640fc67727bd71ef89a522113bde2e3",
+  "inputs": {
+    "qwen25": {
+      "direction_source": "directions.pt",
+      "direction_source_sha256": "b8e00fe10a601d42679071f7083d9b78c2d8a6db78a3e64576505129f1f6334e",
+      "open_histories_sha256": "52efceddee40303eb4c95c11d582b8408c77694ce7b38bbfff7424db3ca725df",
+      "open_units_folder_sha256": "1cd47dc411910423afda4aab4b1e2544170af67d5460b9b1e0b27a7c893065da"
+    },
+    "llama31": {
+      "direction_source": "shallow/directions_shallow.pt",
+      "direction_source_sha256": "76f8cae299ec0242b1765e66287e7189e1d56661b61c46119577d7aec3594ec7",
+      "open_histories_sha256": "b72da1825611fcbaec3a717e43abf467a3bb9fc85e18b386918e473448f29631",
+      "open_units_folder_sha256": "c92b1a3ed2dd27c7019a0908a70ff6fb14a5183b0d5e2b7f0a2f5cf89cee1b04"
+    }
+  },
+  "code_sha256": {
+    "self_imitation/run.py": "67888e0f1f86bf025431310844d821dc5f7af3c68168d61a8f29adfd7d8e5891",
+    "self_imitation/summarize.py": "2eb3c69cf86133ab0570a14b606ba65be38214f132a70fb4f13397e0ecf0be62",
+    "self_imitation/freeze.py": "857e3eee6201a150526c1f8876d6b3727d3c840bf3d47f667baa82f4ed560a6f",
+    "transfer/summarize.py": "208e3405b4c5054987bcbfdf8ab14d9cc1abd545e1a8155f8e92ba231ebfcfb0",
+    "replication/engine.py": "e2c12cf3ba6cfd3daf64dcb0fdae44dc1b6e02f09b19e044f4b90461a361d5aa",
+    "replication/run.py": "eedef910616a4530993640253f67e281245abaaa3544eac012260fef198c9586",
+    "intervention/steer.py": "94db9754f70030048b1aa789bc8ffb069924d98b2adb9545d00f42de7b20a7e9",
+    "confirmation/common.py": "66e792b2499e5be63df7bdf0af02eb0fa5a7252dce7b02626f6002b1ebb24ceb",
+    "length_control_mm/build.py": "a39c367949067f1453b57d1703e035a5e8a5477ae1f7ca839f0f9fb869b53412"
+  },
+  "outputs_seen": 0
+}
